@@ -1,0 +1,5 @@
+*.retry
+*.log
+*.swp
+.vault_pass
+.vault-password
