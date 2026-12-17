@@ -15,6 +15,23 @@
   become: true
   notify: Restart Nginx
 
+- name: Deploy static Nginx site configuration
+  ansible.builtin.template:
+    src: three-tier-app.conf.j2
+    dest: /etc/nginx/sites-available/three-tier-app
+    mode: '0644'
+  become: true
+  notify: Restart Nginx
+
+- name: Enable static Nginx site
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/three-tier-app
+    dest: /etc/nginx/sites-enabled/three-tier-app
+    state: link
+    force: true
+  become: true
+  notify: Restart Nginx
+
 - name: Start and enable Nginx
   ansible.builtin.service:
     name: nginx
